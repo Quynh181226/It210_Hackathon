@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body {
+            font-family: Arial, serif;
+            margin: 0; padding: 0;
+        }
+
+        .header{
+            padding: 6px;
+            display: flex;
+            justify-content: center;
+            background: #acc8ac;
+            border: 1px solid dimgray;
+        }
+
+        .footer{
+            padding: 6px;
+            display: flex;
+            justify-content: center;
+            background: #dcad9e;
+            border: 1px solid dimgray;
+        }
+
+        .container{
+            margin-left: 10%;
+            margin-right: 10%
+        }
+
+        .content{
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+        }
+
+        .search {
+            display: flex;
+            flex-direction: row;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        td {
+            border: 1px solid dimgray;
+            padding: 5px;
+        }
+
+        .thumb {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border: 1px solid #999;
+        }
+
+        .empty {
+            text-align: center;
+            color: palevioletred;
+        }
+
+        .btn {
+            padding: 2px 4px;
+            margin: 2px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">Header</div>
+
+<div class="container">
+    <div class="content">
+        <div class="search">
+            <form th:action="@{/employees}" method="get" style="display:flex;">
+                <input type="text" name="keyword" th:value="${keyword}" placeholder="Search...">
+                <button type="submit">search</button>
+            </form>
+        </div>
+        <a th:href="@{/employees/new}">
+            <button>Add</button>
+        </a>
+    </div>
+
+    <div style="padding: 0 20px;">
+        <table>
+            <thead>
+            <tr>
+                <td>Stt</td>
+                <td>FullName</td>
+                <td>Position</td>
+                <td>Salary</td>
+                <td>Avatar</td>
+                <td>Action</td>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${!#lists.isEmpty(employees)}" th:each="employee, stat : ${employees}">
+                <td th:text="${stat.index + 1}"></td>
+                <td th:text="${employee.fullName}"></td>
+                <td th:text="${employee.position}"></td>
+                <td th:text="${#numbers.formatDecimal(employee.salary, 1, 0)}"></td>
+                <td>
+                    <img class="thumb"
+                         th:src="${employee.avatar != null && !employee.avatar.isEmpty() ? employee.avatar : '/resources/default-employee.png'}"
+                         alt="avatar"/>
+                </td>
+                <td>
+                    <a th:href="@{/employees/{id}/edit(id=${employee.id})}"><button class="btn">Sửa</button></a>
+                    <form th:action="@{/employees/{id}/delete(id=${employee.id})}" method="post" style="display:inline;"
+                          onsubmit="return confirm('Bạn có chắc chắn muốn xóa nhân viên này?');">
+                        <button type="submit" class="btn">Xóa</button>
+                    </form>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(employees)}">
+                <td colspan="6" class="empty">
+                    <span th:if="${keyword != null && keyword != ''}">
+                        Không tìm thấy nhân sự nào khớp với từ khóa: <strong th:text="${keyword}"></strong>
+                    </span>
+
+                            <span th:if="${keyword == null || keyword == ''}">
+                        Hiện chưa có nhân sự nào trong hệ thống
+                    </span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<footer class="footer">Footer</footer>
+
+</body>
+</html>

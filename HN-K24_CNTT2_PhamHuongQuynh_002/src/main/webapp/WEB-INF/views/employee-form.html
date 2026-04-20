@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <style>
+        body {
+            font-family: Arial, serif;
+        }
+
+        .container {
+            margin: 40px auto;
+            padding: 40px;
+            border: 1px solid black;
+            max-width: 600px;
+        }
+
+        .content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .space {
+            margin-bottom: 5px;
+        }
+
+        input[type="file"] {
+            margin-top: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+
+        .btn{
+            margin-top: 10px;
+            background: #95ba95;
+            border: 1px solid dimgray;
+            padding: 3px 6px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <form class="content" th:action="${isEdit} ? @{/employees/{id}/edit(id=${employee.id})} : @{/employees/new}" th:object="${employee}" method="post" enctype="multipart/form-data">
+        <h3 th:text="${pageTitle}"></h3>
+
+        <label>ID:</label>
+        <input type="text" th:field="*{id}" th:readonly="${isEdit}" placeholder="Nhập id..."/>
+        <small class="error" th:if="${#fields.hasErrors('id')}" th:errors="*{id}"></small>
+        <div class="space"></div>
+
+        <label>FullName:</label>
+        <input type="text" th:field="*{fullName}" placeholder="Nhập fullName..."/>
+        <small class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></small>
+        <div class="space"></div>
+
+        <label>Position:</label>
+        <input type="text" th:field="*{position}" placeholder="Nhập position..."/>
+        <small class="error" th:if="${#fields.hasErrors('position')}" th:errors="*{position}"></small>
+        <div class="space"></div>
+
+        <label>Salary:</label>
+        <input type="number" step="0.01" th:field="*{salary}" placeholder="Nhập salary..."/>
+        <small class="error" th:if="${#fields.hasErrors('salary')}" th:errors="*{salary}"></small>
+        <div class="space"></div>
+
+        <label>Avatar:</label>
+        <input type="file" name="imageFile" accept="image/jpeg,image/png"/>
+
+        <button type="submit" class="btn">Submit</button>
+    </form>
+</div>
+</body>
+</html>
